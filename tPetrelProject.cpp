@@ -21,6 +21,8 @@ tTestDialog* CB_GetManualDialog(const QString& groupName) {
 }
 
 bool CB_InitAutoTests() {
+    gProject->Cfg.ReportAutoTest->ExpandSubtree(false);
+    gProject->Cfg.ReportAutoTest->Expand(true, true);
     return gProject->TPInfo.InitDptAndDut(gProject->Cfg.ReportAutoTest);
 }
 
@@ -30,6 +32,7 @@ bool CB_InitManualTests() {
 
 void CB_DoneAutoTests() {
     gProject->TPInfo.DoneDutAndDpt(gProject->Cfg.ReportAutoTest);
+    gProject->Cfg.ReportAutoTest->ExpandNotPassed();
 }
 
 void CB_DoneManualTests() {
@@ -265,6 +268,9 @@ bool tPetrelProject::LoadTestProcedure() {
     bool res = false;
     TPInfo.SetValid(false);
     ReportsClear();
+    gProject->Cfg.ReportTestProc->ExpandSubtree(false);
+    gProject->Cfg.ReportTestProc->Expand(true, true);
+
 
     if (!TPInfo.LoadAndValidate((tReport*)Cfg.ReportCurrent)) return false; // Load, and Check if current TestProcedure is good
     Cfg.TestSpecsVer = TPInfo.GetVersion();
@@ -281,6 +287,7 @@ bool tPetrelProject::LoadTestProcedure() {
     Cfg.TestSpecsVer = TestSpecs->sVersion;
     AssignCallbacks();
     //TPInfo.TP->SetTestProcName(Cfg.TestSpecsVer);
+    TPInfo.ClearTestFunctions();
     TPInfo.TP->AssignTestFunctions();
     TPInfo.ValidateAutoTestFuncAssignment((tReport*)Cfg.ReportCurrent);
 
@@ -381,6 +388,7 @@ void tPetrelProject::BuildReportsList(std::list<tReport*>& repList, tReport* rep
     for (tReport& ch : report->Children) {
         BuildReportsList(repList, &ch);
     }
+
     //qDebug() << "Linear report size is" << repList.size();
 }
 
@@ -449,7 +457,11 @@ void tPetrelProject::StartAutoTests() {
         ///TP->ResetCancelTestingFlag();
         TPInfo.ClearAllTestsInfo();
         LinearReports.clear();
+        
+        Cfg.ReportCurrent->SetRefreshEnabled(false); // Did not help
         BuildReportsList(LinearReports, Cfg.ReportCurrent);
+        //Cfg.ReportCurrent->SetRefreshEnabled(true);
+        //Cfg.ReportCurrent->Refresh();
 
         // Colour test tree
         ColorizeTestTree(&AutoTestTree);
@@ -466,6 +478,9 @@ void tPetrelProject::StartAutoTests() {
         repInitAuto->SetStatus(tTestStatus::TestError, autoTestInitDetails);
         StopTests();
     }
+    Cfg.ReportCurrent->SetRefreshEnabled(true);
+    Cfg.ReportCurrent->Refresh();
+
 }
 
 void tPetrelProject::RunAutoTests() {

@@ -72,20 +72,20 @@ void tReport::LinkSpec(tTestSpec* spec) {
 
 void tReport::SetResult(tTestResult testRes) {
     if (Status != tTestStatus::Testing) {
-        SetStatus(tTestStatus::TestError);
         AddDetails(Name + ": Attempt to set value not at testing time!");
+        SetStatus(tTestStatus::TestError);
         return;
     }
 
     if (TestSpec == nullptr) {
-        SetStatus(tTestStatus::TestError);
         AddDetails(Name + ": Attempt to set value to a test without TestSpec!");
+        SetStatus(tTestStatus::TestError);
         return;
     }
 
     if (TestSpec->GetIsPureGroup()) {
-        SetStatus(tTestStatus::TestError);
         AddDetails(Name + ": Attempt to set value to a pure group!");
+        SetStatus(tTestStatus::TestError);
         return;
     }
 
@@ -235,8 +235,10 @@ void tReport::SetShowDescription(bool value, bool refresh) {
 }
 
 void tReport::AddDetails(const QString& details) {
+    //tick(QString("Rep AddDetails " + Name + " " + details).toStdString());
     Details += details + "\n";
     Root->Refresh();
+    //tock_s();
 }
 
 void tReport::SetStatus() { // Summarise children's GroupStatus and local TestStatus, call Parent.SetGroupStatus()
@@ -269,24 +271,27 @@ void tReport::SetStatus() { // Summarise children's GroupStatus and local TestSt
 }
 
 void tReport::SetStatusPassFail(bool res, QString details) {
-    SetStatus(res ? tTestStatus::Passed : tTestStatus::Failed);
     if (!details.isEmpty())
         AddDetails(details);
+    SetStatus(res ? tTestStatus::Passed : tTestStatus::Failed);
 }
 
 void tReport::SetStatusPassError(bool res, QString details) {
-    SetStatus(res ? tTestStatus::Passed : tTestStatus::TestError);
     if (!details.isEmpty())
         AddDetails(details);
+    SetStatus(res ? tTestStatus::Passed : tTestStatus::TestError);
 }
 
 void tReport::SetStatus(tTestStatus newStatus, QString details) { // Change Local TestStatus
-    SetStatus(newStatus);
     AddDetails(details);
+    SetStatus(newStatus);
 }
 
 void tReport::SetStatus(tTestStatus newStatus) { // Change Local TestStatus
     bool ChangeAllowed = false;
+
+    //qDebug() << "Rep SetStatus" << Name;
+    //tick(QString("Rep SetStatus " + Name).toStdString());
     if (GetSpec() != nullptr) {
         switch (TestStatus) {
         case tTestStatus::None: // change to any
@@ -375,6 +380,7 @@ void tReport::SetStatus(tTestStatus newStatus) { // Change Local TestStatus
     }
 
     SetStatus(); // Group + Local and Parent
+    //tock_s();
 }
 
 void tReport::TestStatusChanged(tTestInfo testInfo) { // Called by TestProcedure via Signal
@@ -546,6 +552,8 @@ QString tReport::FormatResult() { // TODO: remove. Format defined by tSpec and t
 }
 #endif
 void tReport::Build() { // Standard
+    if (IsRoot) tick(QString("Rep Build root %1 %2").arg(Level).arg(Name).toStdString());
+
     if (IsRoot)
         ReportTextCur->clear();
 //    TestNameLineNumber = ReportText->lineCount();// toPlainText() //TextBox.Lines.Count();TestNameLineNumber = ReportText->lineCount();
@@ -662,6 +670,7 @@ void tReport::Build() { // Standard
         for(tReport& child : Children) child.Build();
     else
         for(tReport& child : Children) child.InvalidateLineNumbers();
+    if (IsRoot) tock_s();
 }
 
 void tReport::PrintRtf() {

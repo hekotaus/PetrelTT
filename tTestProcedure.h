@@ -45,7 +45,7 @@ protected:
     QEventLoop* MessageBoxWaiterLoop = nullptr; // used for waiting and getting info from main
     QTimer MessageBoxWaiterTimer;
     int MessageBoxResult = 0;
-
+    bool SubTestMode = false; // Prevents from setting test result
     std::atomic<bool> InterruptFlag = false;
     ///std::atomic<bool> CancelTestingFlag = false;
     //QString TestName = "";
@@ -143,13 +143,14 @@ public:
     tTestProcedure* Test_Interrupt(const QString& details = "");
     tTestProcedure* Test_Error(const QString& details = "");
     void Test_StartManualTest(const QString& testName);
+    void Test_SetSubtestMode(bool st);
     void Test_ShowMessage(QMessageBox* msgBox);
     bool Test_WaitForMessageBoxResult(int& messageBoxResult, int timeoutSec);
     //bool Test_SetSerialNumber(); // 
     void Test_SetSerialNumber(const QString&); // Set SN. If empty, make Shell request SN from user
     bool Test_WaitForSetSerialNumber(int& messageBoxResult, int timeoutSec);
     void Test_RequestSerialNumber();
-
+    
     
     template <typename T> tTestProcedure* Test_SetResult(T resValue);
     //template <> inline tTestProcedure* Test_SetResult<int>(int resValue);
@@ -165,6 +166,8 @@ template <> inline tTestProcedure* tTestProcedure::Test_SetResult<uint16_t>(uint
 template <> inline tTestProcedure* tTestProcedure::Test_SetResult<uint32_t>(uint32_t resValue) { return Test_SetResult(int64_t(resValue)); };
 template <typename T> inline
 tTestProcedure* tTestProcedure::Test_SetResult(T resValue) {
+    if (SubTestMode) return this;
+
     if (CurrentTest.Info.Status == tTestStatus::Testing) {
         if (!CurrentTest.Info.Result.SetValue(T(resValue))) {
             Test_AddDetails(CurrentTest.Info.Result.GetResultComment());

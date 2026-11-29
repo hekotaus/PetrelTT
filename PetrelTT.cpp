@@ -95,8 +95,11 @@ tPetrelTT::tPetrelTT(QWidget *parent)
     SetState(St::TestProc);
     LoadProjectConfig();
     LoadPanelConfig();
-    //testReport();
+#if 0
+    testReport();
+#else
     InitTestProcedure();
+#endif
 
     //SetState(St::Config);
 }
@@ -116,15 +119,27 @@ void tPetrelTT::testReport() {
     //res1.SetResultComment("Fit something");
     r1->SetResult(res1);
     //r1->SetStatus(tTestStatus::Testing);
-
     auto r11 = r1->AddReport("Test11");
     r11->AddDetails("details and fabric11");
     r11->SetStatus(tTestStatus::Failed);
-
+    for (int i = 0; i < 20; i++) {
+        r11->AddReport(QString("Test-auto11-%1").arg(i))->SetStatus(tTestStatus::Pending);
+    }
     auto r12 = r1->AddReport("Test12");
     r12->AddDetails("details and fabric112");
     r12->SetStatus(tTestStatus::Passed);
-
+    auto r121 = r12->AddReport("Test121");
+    for (int i = 0; i < 20; i++) {
+        r1->AddReport(QString("Test-auto1-%1").arg(i))->SetStatus(tTestStatus::Pending);
+    }
+    r121->SetStatus(tTestStatus::Passed);
+    for (int i = 0; i < 20; i++) {
+        r121->AddReport(QString("Test-auto121-%1").arg(i))->SetStatus(tTestStatus::Pending);
+    }
+    for (int i = 0; i < 20; i++) {
+        r121->SetStatus(tTestStatus::Failed);
+        r121->SetStatus(tTestStatus::Passed);
+    }
     Project.Cfg.ReportCurrent->ExpandSubtree(true);
 }
 

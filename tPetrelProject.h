@@ -95,7 +95,7 @@ public:
     //bool InitAutoTest();
     void DoneManualTest();
     void DoneAutoTest();
-
+    
     void SetCurrentGroupName(const QString& groupName);
     QString GetCurrentGroupName() const;
 

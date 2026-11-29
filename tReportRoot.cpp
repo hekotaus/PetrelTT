@@ -3,6 +3,7 @@
 #include <QPageSize>
 #include <QPageLayout>
 #include <QFileInfo>
+#include "common/tTickTock.h"
 
 tReportRoot::tReportRoot(tReportType reportType, QTextEdit* reportView, tLogger* log, tPetrelProjectConfig& cfg)
     : Cfg(cfg), RootType(reportType), 
@@ -125,8 +126,10 @@ void tReportRoot::LoadFirstVisibleItem() {
 }
 
 void tReportRoot::Refresh() {
+    
     if (!RefreshEnabled) return;
     if (!Visible) return;
+    //tick("Rep Refresh");
     FirstVisibleItem = GetFirstVisibleItem();
     ReportView->setDocument(ReportTextCur);
     ReportTextCur->clear();
@@ -154,6 +157,7 @@ void tReportRoot::Refresh() {
 ///    TextBoxVisible.ClearUndo();
 ///    TextBox.ClearUndo();
     //Application.DoEvents();
+    //tock_s();
 }
 
 void tReportRoot::PrintRtfPage1() {

@@ -130,6 +130,10 @@ void tTestProcedure::Test_StartManualTest(const QString& testName) {
     emit sigStartManualTest(testName);
 }
 
+void tTestProcedure::Test_SetSubtestMode(bool st) {
+    SubTestMode = st;
+}
+
 void tTestProcedure::Test_ShowMessage(QMessageBox* msgBox) {
     emit sigShowMessage(msgBox);
 }

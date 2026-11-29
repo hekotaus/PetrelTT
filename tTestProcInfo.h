@@ -88,6 +88,7 @@ public:
     bool GetTestByName(QString testName, tTestStruct& test);
     tTestSpecs* GetTestSpecs() { return &TestSpecs; }
     tTestDialog* GetManualTestDialog(const QString& groupName) { return TestSpecs.GetManualDialog(groupName); };
+    void ClearTestFunctions();
     // AllTestInfo
     //void SetTestInfo(QString name, tTestInfo info);
     void ClearAllTestsInfo();

@@ -529,6 +529,10 @@ void tTestProcInfo::ClearAllTestsInfo() {
     AllTestInfo.clear();
 }
 
+void tTestProcInfo::ClearTestFunctions() {
+    TestDict.clear();
+}
+
 bool tTestProcInfo::InitDptAndDut(tReport* rep) {
     tTestDevice* pDPT = TP->pDPT;
     tTestDevice* pDUT = TP->pDUT;

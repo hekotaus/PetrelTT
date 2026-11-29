@@ -112,8 +112,12 @@ void tTestRunner::RunTest() {
         //emit sigFinishTest();
         //TP->moveToThread(QApplication::instance()->thread());
     } else { // Just softly wait end of thread
-        TestThread.exit();
-        TestThread.wait(TimeoutWaitSec * 1000);
+        try {
+            TestThread.exit();
+            TestThread.wait(TimeoutWaitSec * 1000);
+        } catch (...) {
+            qDebug() << "Exception on Thread exit";
+        }
     }
 
     emit sigSetProgressBar(0);
