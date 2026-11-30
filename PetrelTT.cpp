@@ -398,6 +398,14 @@ void tPetrelTT::InitTestProcedure() {
     
     PanControl->PopulateDutList(Project.DutNameList);
     PanControl->TrySetDutName(tmpDutName, false);
+    // if new name != old name, rescan TPs
+    if (tmpDutName != Project.Cfg.DutName) {
+        Project.Cfg.DutName = tmpDutName;
+        Project.BuildDirNames();
+        //Project.DiscoverTestProcedures(); // Call from better spot
+    }
+
+
     Project.DiscoverSpecVersions();
     PanControl->PopulateSpecVerList(Project.SpecVerList);
     Project.Cfg.TestSpecsVer = PanControl->TrySetSpecVer(tmpSpecVer);
