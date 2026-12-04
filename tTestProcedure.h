@@ -142,6 +142,8 @@ public:
     tTestProcedure* Test_Skip(const QString& details = "");
     tTestProcedure* Test_Interrupt(const QString& details = "");
     tTestProcedure* Test_Error(const QString& details = "");
+    bool Test_IsProgressing() const { return CurrentTest.Info.Status == tTestStatus::Testing; }
+
     void Test_StartManualTest(const QString& testName);
     void Test_SetSubtestMode(bool st);
     void Test_ShowMessage(QMessageBox* msgBox);
@@ -171,7 +173,6 @@ tTestProcedure* tTestProcedure::Test_SetResult(T resValue) {
     if (CurrentTest.Info.Status == tTestStatus::Testing) {
         if (!CurrentTest.Info.Result.SetValue(T(resValue))) {
             Test_AddDetails(CurrentTest.Info.Result.GetResultComment());
-
         }
     } else {
         CurrentTest.Info.Status = tTestStatus::TestError;

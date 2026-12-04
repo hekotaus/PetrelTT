@@ -221,8 +221,16 @@ void tTestProcedure::slotRunTest(tTestStruct currentTest) {
             Test_AddDetails("Unknown exception occured during running test"); 
         }
 
-        if ((CurrentTest.Info.Status == tTestStatus::Testing) && (CurrentTest.Info.Result.IsValueSet()))
-            CurrentTest.Info.Status = tTestStatus::Tested;
+        if (CurrentTest.Info.Status == tTestStatus::Testing) {
+            if (CurrentTest.Info.Result.IsValueSet()) {
+                CurrentTest.Info.Status = tTestStatus::Tested;
+            } else {
+                CurrentTest.Info.Status = tTestStatus::TestError;
+                //CurrentTest.Info.Details = "1Value has not been set!\n\n" + CurrentTest.Info.Details;
+                emit sigAddTestDetails("\nValue has not been set!");
+            }
+        }
+
 
         if ((CurrentTest.Info.Status != tTestStatus::Tested) &&  // Proc() MUST set status to Tested or Skipped
             (CurrentTest.Info.Status != tTestStatus::Skipped) &&
