@@ -39,6 +39,7 @@ public:
     QCheckBox cbShowDetails = QCheckBox("Details");
     QCheckBox cbShowDescription = QCheckBox("Description");
     QPushButton btnExpandAll = QPushButton("Expand all");
+    QPushButton btnExpandFailed = QPushButton("Expand failed");
     QPushButton btnCollapseAll = QPushButton("Collapse all");
     QPushButton btnClear = QPushButton("Clear");
     QPushButton btnSave = QPushButton("Save");
@@ -54,6 +55,7 @@ public slots:
     void slotToggleDetails(Qt::CheckState state);
     void slotToggleDescription(Qt::CheckState state);
     void slotExpandAll();
+    void slotExpandFailed();
     void slotCollapseAll();
     void slotReportDoubleClicked(int);
     void slotClear();

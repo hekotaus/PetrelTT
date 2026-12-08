@@ -16,6 +16,7 @@ tPanReport::tPanReport(QWidget* parent, int id, tLogger* log, tPetrelProjectConf
     AddWidget(&cbShowDescription);
     AddWidget(&cbShowDetails);
     AddWidget(&btnExpandAll);
+    AddWidget(&btnExpandFailed);
     AddWidget(&btnCollapseAll);
     AddWidget(&btnClear);
     AddWidget(&btnSave);
@@ -32,11 +33,14 @@ tPanReport::tPanReport(QWidget* parent, int id, tLogger* log, tPetrelProjectConf
     Lo1->AddWidget(&cbShowDescription, X_1_4, y, W_1_4, CbH);
     Lo1->AddWidget(&cbShowDetails, X_2_4, y, W_1_4, CbH);
     Lo1->AddWidget(&btnExpandAll, X_3_4, y, W_1_4, CbH);
-    Lo1->AddWidget(&btnCollapseAll, X_4_4, y, W_1_4, CbH);
+    Lo1->AddWidget(&btnExpandFailed, X_4_4, y, W_1_4, CbH);
     const int X_5_4 = PaddingX + (W_1_4 + SpacingX) * 4;
     const int X_6_4 = PaddingX + (W_1_4 + SpacingX) * 5;
-    Lo1->AddWidget(&btnClear, X_5_4, y, W_1_4, CbH);
-    Lo1->AddWidget(&btnSave, X_6_4, y, W_1_4, CbH);
+    const int X_7_4 = PaddingX + (W_1_4 + SpacingX) * 5;
+
+    Lo1->AddWidget(&btnCollapseAll, X_5_4, y, W_1_4, CbH);
+    Lo1->AddWidget(&btnClear, X_6_4, y, W_1_4, CbH);
+    Lo1->AddWidget(&btnSave, X_7_4, y, W_1_4, CbH);
     y += dy;
     RepY = y;
     Lo1->AddWidget(&ReportView, PaddingX, y, 100, 100);
@@ -46,6 +50,7 @@ tPanReport::tPanReport(QWidget* parent, int id, tLogger* log, tPetrelProjectConf
     connect(&cbShowDescription, &QCheckBox::checkStateChanged, this, &tPanReport::slotToggleDescription);
     connect(&cbShowDetails, &QCheckBox::checkStateChanged, this, &tPanReport::slotToggleDetails);
     connect(&btnExpandAll, &QPushButton::clicked, this, &tPanReport::slotExpandAll);
+    connect(&btnExpandFailed, &QPushButton::clicked, this, &tPanReport::slotExpandFailed);
     connect(&btnCollapseAll, &QPushButton::clicked, this, &tPanReport::slotCollapseAll);
     connect(&btnClear, &QPushButton::clicked, this, &tPanReport::slotClear);
     connect(&btnSave, &QPushButton::clicked, this, &tPanReport::slotSave);
@@ -56,6 +61,7 @@ tPanReport::~tPanReport() {
     disconnect(&cbShowDescription, &QCheckBox::checkStateChanged, this, &tPanReport::slotToggleDescription);
     disconnect(&cbShowDetails, &QCheckBox::checkStateChanged, this, &tPanReport::slotToggleDetails);
     disconnect(&btnExpandAll, &QPushButton::clicked, this, &tPanReport::slotExpandAll);
+    disconnect(&btnExpandFailed, &QPushButton::clicked, this, &tPanReport::slotExpandFailed);
     disconnect(&btnCollapseAll, &QPushButton::clicked, this, &tPanReport::slotCollapseAll);
     disconnect(&btnClear, &QPushButton::clicked, this, &tPanReport::slotClear);
     disconnect(&btnSave, &QPushButton::clicked, this, &tPanReport::slotSave);
@@ -116,6 +122,10 @@ void tPanReport::slotToggleDescription(Qt::CheckState state) {
 
 void tPanReport::slotExpandAll() {
     Cfg.ReportCurrent->ExpandSubtree(true);
+}
+
+void tPanReport::slotExpandFailed() {
+    Cfg.ReportCurrent->ExpandNotPassed();
 }
 
 void tPanReport::slotCollapseAll() {
