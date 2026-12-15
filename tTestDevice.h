@@ -46,8 +46,12 @@ class tTestDevice_SingleComPort : public tTestDevice {
     // Runs func in IoThread and waits for it
     template <typename F>
     void RunInIoThread(F func) {
-        if (QThread::currentThread() == &IoThread) { func(); return; }
-        if (!IoThread.isRunning()) IoThread.start();
+        if (QThread::currentThread() == &IoThread) { 
+            func(); 
+            return; 
+        }
+        if (!IoThread.isRunning()) 
+            IoThread.start();
         QMetaObject::invokeMethod(&IoContext, func, Qt::BlockingQueuedConnection);
     }
 
@@ -161,6 +165,9 @@ public:
         bool res = false;
         RunInIoThread([this, &res, &out, timeoutMs] {
             if (!EnsurePort()) return;
+            //while (!Port.atEnd()) { // flush reading buffer
+            //    QByteArray data = port.read(100);
+            //}
             if (Port->write(out) != out.size()) {
                 qDebug() << "COM port write failed" << sPort << Port->errorString();
                 return;

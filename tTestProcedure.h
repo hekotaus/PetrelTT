@@ -27,7 +27,7 @@ using tTestDelegate = void (*)();
 
 struct tTestStruct {
     tTestInfo Info;
-    tTestDelegate Proc; // Function()
+    tTestDelegate Proc = nullptr; // Function()
 };
 
 class tTestProcedure : public QObject {

@@ -18,11 +18,11 @@ public:
     QString ValueTypeStr[tValueType::Last] = { "None", "Boolean", "Float", "Integer", "String", "Internal" };
 private:
     // Values
-    tValueType ValueType;
-    bool ValueBool;
-    double ValueFloat;
-    int64_t ValueInteger;
-    QString ValueString;
+    tValueType ValueType = tValueType::None;
+    bool ValueBool = false;
+    double ValueFloat = 0.0;
+    int64_t ValueInteger = 0;
+    QString ValueString = "";
     bool InternalCheckValue = false;
     QString BoolPosValue = "true";
     QString BoolNegValue = "false";
